@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modern ATM — Demo</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('atm_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <main class="app">
+      <section class="card card--auth" id="loginCard" aria-labelledby="loginTitle">
+        <div class="auth-header">
+          <div>
+            <h2 id="loginTitle">Sign in to your account</h2>
+            <p class="muted">Secure access to your Modern ATM</p>
+          </div>
+          <div class="auth-header-actions">
+            <button type="button" class="icon-btn theme-toggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+          </div>
+        </div>
+
+        <form id="loginForm" class="form" aria-hidden="false">
+          <div class="input-group">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="Zaid naeem" required />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="••••" required />
+          </div>
+
+          <div class="form-actions">
+            <button id="loginBtn" class="btn btn--primary" type="submit">
+              <span class="btn-text">Sign in</span>
+              <span class="loader" aria-hidden></span>
+            </button>
+            <button id="showSignupBtn" type="button" class="btn btn--ghost">Create account</button>
+          </div>
+        </form>
+
+        <!-- Signup form (hidden by default) -->
+        <form id="signupForm" class="form hidden" aria-hidden="true">
+          <div class="input-group">
+            <label for="su_username">Choose username</label>
+            <input id="su_username" name="su_username" type="text" placeholder="Your name" required />
+          </div>
+          <div class="input-group">
+            <label for="su_password">Choose password</label>
+            <input id="su_password" name="su_password" type="password" placeholder="••••" required />
+          </div>
+          <div class="input-group">
+            <label for="su_password2">Confirm password</label>
+            <input id="su_password2" name="su_password2" type="password" placeholder="••••" required />
+          </div>
+          <div class="form-actions">
+            <button id="signupBtn" class="btn btn--accent" type="submit">Sign up</button>
+            <button id="cancelSignupBtn" type="button" class="btn btn--ghost">Back to sign in</button>
+          </div>
+        </form>
+      </section>
+
+      <section
+        class="card card--dashboard hidden"
+        id="dashboard"
+        aria-live="polite"
+      >
+        <header class="dash-header">
+          <div>
+            <h3 id="welcome">Welcome,</h3>
+            <p class="muted small" id="subWelcome">Account overview</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn theme-toggle" title="Toggle theme">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="logoutBtn" class="btn btn--ghost">Logout</button>
+          </div>
+        </header>
+
+        <div class="grid">
+          <div class="balance-card card--glass">
+            <div class="balance-top">
+              <div>
+                <p class="muted small">Current Balance</p>
+                <h1 id="balance">$0.00</h1>
+              </div>
+              <div class="balance-actions">
+                <button id="checkBtn" class="btn btn--ghost">Check</button>
+              </div>
+            </div>
+            <p class="muted small">Account ending ••1234</p>
+          </div>
+
+          <div class="actions">
+            <div class="action-row">
+              <input
+                id="depositAmt"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Amount to deposit"
+              />
+              <button id="depositBtn" class="btn btn--accent" disabled>
+                <i class="fa-solid fa-arrow-down-left"></i> Deposit
+              </button>
+            </div>
+
+            <div class="action-row">
+              <input
+                id="withdrawAmt"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Amount to withdraw"
+              />
+              <button id="withdrawBtn" class="btn btn--accent" disabled>
+                <i class="fa-solid fa-arrow-up-right"></i> Withdraw
+              </button>
+            </div>
+
+            <div id="txStatus" class="tx-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <section class="transactions card--glass" id="transactions">
+          <h4>Recent Activity</h4>
+          <ul id="txList" class="tx-list"></ul>
+        </section>
+      </section>
+
+      <div
+        id="toasts"
+        class="toasts"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
